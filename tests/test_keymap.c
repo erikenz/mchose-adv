@@ -10,6 +10,7 @@
 
 static const struct { unsigned short vendor, product; } known[] = {
     { 0x3837, 0x3003 },     /* Ace 68 -III */
+    { 0x3837, 0x300D },     /* Mix 87 -III */
     { 0x41E4, 0x2103 },     /* Ace 60 Pro  */
 };
 #define N_KNOWN (sizeof known / sizeof known[0])
@@ -38,9 +39,10 @@ static const unsigned char hid2ev[256] = {
 
 static void test_known_devices(void)
 {
-    assert(N_KNOWN == 2);
+    assert(N_KNOWN == 3);
     assert(known[0].vendor == 0x3837 && known[0].product == 0x3003);
-    assert(known[1].vendor == 0x41e4 && known[1].product == 0x2103);
+    assert(known[1].vendor == 0x3837 && known[1].product == 0x300d);
+    assert(known[2].vendor == 0x41e4 && known[2].product == 0x2103);
 }
 
 static void test_key_mappings(void)

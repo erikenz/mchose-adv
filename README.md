@@ -54,6 +54,8 @@ shipped udev rule handles it.
 ## Tested on
 
 * **MCHOSE Ace 68 -III** (`3837:3003`), Linux 7.2.x
+* **MCHOSE Ace 60 Pro** (`41e4:2103`) — SOCD verified
+* **MCHOSE Mix 87-III** (`3837:300d`) — SOCD verified (issue #4)
 
 Verified so far:
 
@@ -70,13 +72,13 @@ mod-tap usually emits a *modifier* on hold, and modifiers (HID usages
 `0xE0–0xE7`) are outside the 15-byte bitmap this bridge can carry.
 
 Other MCHOSE models in the same M-HUB family (Ace 60, Ace 68 Air, Ace 68 Turbo,
-Ace 68 GT, Jet 75, Zero 75X, Mix 87) very likely behave the same, but have not
-been tested. Reports welcome — see [`docs/PROTOCOL.md` §6](docs/PROTOCOL.md).
+Ace 68 GT, Jet 75, Zero 75X) very likely behave the same, but have not been
+tested. Reports welcome — see [`docs/PROTOCOL.md` §6](docs/PROTOCOL.md).
 
 ## Device access, and the vendor web driver
 
 The shipped udev rule (`packaging/70-mchose-adv.rules`) grants the active local
-user read/write access to the **hidraw nodes of supported keyboards** (Ace 68 -III `3837:3003` and Ace 60 Pro `41e4:2103`), which fixes two things at once:
+user read/write access to the **hidraw nodes of supported keyboards** (Ace 68 -III `3837:3003`, Mix 87-III `3837:300d` and Ace 60 Pro `41e4:2103`), which fixes two things at once:
 
 1. **This bridge**, which needs read access to USB interface 2.
 2. **The vendor web driver** (M-HUB in Chrome/Edge/Opera), which needs read
@@ -87,6 +89,7 @@ user read/write access to the **hidraw nodes of supported keyboards** (Ace 68 -I
 
 ```udev
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3837", ATTRS{idProduct}=="3003", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3837", ATTRS{idProduct}=="300d", MODE="0660", GROUP="input", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="41e4", ATTRS{idProduct}=="2103", MODE="0660", GROUP="input", TAG+="uaccess"
 ```
 
