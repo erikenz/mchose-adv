@@ -1,4 +1,5 @@
-# MCHOSE Ace 68 -III (3837:3003) and Ace 60 Pro (41e4:2103).
+# MCHOSE Ace 68 -III (3837:3003), Mix 87-III (3837:300d) and Ace 60 Pro
+# (41e4:2103).
 #
 # This grants the active local user read/write access to the hidraw nodes of
 # supported keyboards. That covers two separate things:
@@ -20,6 +21,7 @@
 # (no raw SUBSYSTEM=="usb" access, which neither the daemon nor WebHID needs).
 # For another MCHOSE model, add a copy of the line with its vendor and product ID.
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3837", ATTRS{idProduct}=="3003", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3837", ATTRS{idProduct}=="300d", MODE="0660", GROUP="input", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="41e4", ATTRS{idProduct}=="2103", MODE="0660", GROUP="input", TAG+="uaccess"
 
 # Needed to create the virtual keyboard that re-emits the advanced keys.
