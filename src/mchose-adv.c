@@ -68,6 +68,7 @@ static const struct { unsigned short vendor, product; } known[] = {
     { 0x3837, 0x3003 },     /* Ace 68 -III */
     { 0x3837, 0x300D },     /* Mix 87 -III */
     { 0x41E4, 0x2103 },     /* Ace 60 Pro  */
+    { 0x41E4, 0x2116 },     /* Ace 68-II (user-added, untested) */
 };
 #define N_KNOWN (sizeof known / sizeof known[0])
 
