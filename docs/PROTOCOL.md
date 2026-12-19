@@ -110,6 +110,9 @@ like a firmware bug when it is not: the firmware transmits the keys fine.
 
 ## 5. Reproducing the observation
 
+The examples below use the Ace 68 -III (`3837:3003`); substitute your model's
+USB ID and node names.
+
 Identify the interfaces:
 
 ```sh
@@ -149,10 +152,11 @@ this is why `[` and `]` are used in these notes rather than `A`/`D`.
 
 ## 6. Open questions
 
-Confirmed working through the bridge so far: **SOCD** and **RS** — both resolve
+Confirmed working through the bridge so far: **SOCD** (on Ace 68 -III, Ace
+68-II, Ace 60 Pro and Mix 87-III) and **RS** (on Ace 68 -III) — both resolve
 to a single bit per pair, which is exactly what the bitmap in §3 carries — plus
 hotplug (unplugging while a key is held releases it cleanly, and reconnecting
-restores the keys). Everything below is still open.
+restores the keys; verified on Ace 68 -III). Everything below is still open.
 
 Anyone picking this up should start here:
 
@@ -161,9 +165,11 @@ Anyone picking this up should start here:
    against the 16-byte frame the device actually sends. If it is a simple
    mismatch, a HID quirk or a small `hid-mchose` driver would fix this for
    everyone, with no userspace daemon needed.
-2. **Do other MCHOSE models behave the same?** Ace 60, Ace 68 Air, Ace 68
-   Turbo, Ace 68 GT, Jet 75, Zero 75X, Mix 87 are all in the same M-HUB family.
-   Their PIDs differ; the interface role layout may not.
+2. **Do other MCHOSE models behave the same?** The Ace 68-II (`41e4:2116`),
+   Ace 60 Pro (`41e4:2103`) and Mix 87-III (`3837:300d`) expose the same
+   three-interface layout and work through the bridge for SOCD. Ace 60, Ace 68
+   Air, Ace 68 Turbo, Ace 68 GT, Jet 75 and Zero 75X are all in the same M-HUB
+   family. Their PIDs differ; the interface role layout may not.
 3. **What do DKS / MT / TGL emit?** SOCD and RS are confirmed to use the report
    format in §3. DKS and MT produce multiple actions per key and may use a
    different report id or length. **MT is the most likely to fail**: mod-tap
