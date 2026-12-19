@@ -3,7 +3,8 @@
  *
  * Supported features: SOCD, RS (rapid switch / rappy-snappy), DKS, MT, TGL.
  * Tested on the MCHOSE Ace 68 -III (USB 3837:3003).
- * Also seen working: MCHOSE Ace 60 Pro (USB 41e4:2103), SOCD on W/A/S/D;
+ * Also seen working: MCHOSE Ace 68-II (USB 41e4:2116), SOCD;
+ *                     MCHOSE Ace 60 Pro (USB 41e4:2103), SOCD on W/A/S/D;
  *                     MCHOSE Mix 87-III (USB 3837:300d), SOCD.
  *
  * The problem
@@ -68,7 +69,7 @@ static const struct { unsigned short vendor, product; } known[] = {
     { 0x3837, 0x3003 },     /* Ace 68 -III */
     { 0x3837, 0x300D },     /* Mix 87 -III */
     { 0x41E4, 0x2103 },     /* Ace 60 Pro  */
-    { 0x41E4, 0x2116 },     /* Ace 68-II (user-added, untested) */
+    { 0x41E4, 0x2116 },     /* Ace 68-II   */
 };
 #define N_KNOWN (sizeof known / sizeof known[0])
 

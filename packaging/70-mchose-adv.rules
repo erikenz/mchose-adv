@@ -1,5 +1,5 @@
-# MCHOSE Ace 68 -III (3837:3003), Mix 87-III (3837:300d) and Ace 60 Pro
-# (41e4:2103).
+# MCHOSE Ace 68 -III (3837:3003), Ace 68-II (41e4:2116), Mix 87-III
+# (3837:300d) and Ace 60 Pro (41e4:2103).
 #
 # This grants the active local user read/write access to the hidraw nodes of
 # supported keyboards. That covers two separate things:
