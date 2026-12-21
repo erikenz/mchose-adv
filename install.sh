@@ -9,7 +9,7 @@
 #   ./install.sh              build, install, enable the user service
 #   ./install.sh --no-udev    skip the udev rule (you manage access yourself)
 #   ./install.sh --no-build   use an existing ./mchose-adv binary
-#   ./install.sh --uninstall  remove everything this script installed
+#   ./install.sh --uninstall  remove this install plus any 'sudo make install' copies
 #
 set -euo pipefail
 
@@ -45,9 +45,31 @@ if [[ $do_uninstall -eq 1 ]]; then
     systemctl --user disable --now mchose-adv.service 2>/dev/null || true
     rm -f "$UNIT" "$BIN"
     systemctl --user daemon-reload 2>/dev/null || true
-    if [[ -f "$RULE_DST" ]]; then
-        echo "==> removing $RULE_DST (needs root)"
-        sudo rm -f "$RULE_DST"
+
+    # Also remove what `sudo make install` put on the system, so switching
+    # between install methods cannot leave a stale binary or unit behind.
+    # Files owned by pacman (i.e. installed via a package) are left to the
+    # package manager. Root is only asked for when there is something to remove.
+    system_paths=(
+        /usr/local/bin/mchose-adv
+        /usr/local/share/doc/mchose-adv
+        /usr/local/share/licenses/mchose-adv
+        /usr/lib/systemd/user/mchose-adv.service
+        /usr/lib/udev/rules.d/70-mchose-adv.rules
+        "$RULE_DST"
+    )
+    to_remove=()
+    for p in "${system_paths[@]}"; do
+        [[ -e "$p" || -L "$p" ]] || continue
+        if command -v pacman >/dev/null 2>&1 && pacman -Qo "$p" >/dev/null 2>&1; then
+            echo "==> skipping $p (owned by pacman)"
+            continue
+        fi
+        to_remove+=("$p")
+    done
+    if [[ ${#to_remove[@]} -gt 0 ]]; then
+        echo "==> removing leftover system-wide files (needs root)"
+        sudo rm -rf -- "${to_remove[@]}"
         sudo udevadm control --reload-rules
         sudo udevadm trigger
     fi
@@ -67,10 +89,11 @@ fi
 
 echo "==> installing $BIN"
 install -Dm755 "$SRC_DIR/mchose-adv" "$BIN"
+"$BIN" --version
 
 echo "==> installing user unit $UNIT"
 mkdir -p "$UNIT_DIR"
-sed "s|^ExecStart=.*|ExecStart=$BIN --retry 2|" \
+sed "s|^ExecStart=.*|ExecStart=$BIN|" \
     "$SRC_DIR/packaging/mchose-adv.service" >"$UNIT"
 
 if [[ $do_udev -eq 1 ]]; then

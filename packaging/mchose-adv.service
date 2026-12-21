@@ -7,7 +7,8 @@ After=default.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/mchose-adv --retry 2
+ExecStart=/usr/bin/mchose-adv
+# (--retry N is the daemon's own default of 2 s; no need to restate it.)
 # The device legitimately disappears while it is passed through to a VM, and
 # reappears on detach. Restarting keeps the bridge alive across that.
 Restart=always
