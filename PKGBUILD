@@ -1,10 +1,13 @@
-# Maintainer: Your Name <you@example.com>
+# Maintainer: erikenz <erikenz@users.noreply.github.com>
 #
-# NOTE: change `url` and the `source` line to your repository before pushing
-# this to the AUR. Until then, use ./install.sh or `make && sudo make install`.
+# Release-driven packaging: pkgver tracks the VERSION in the Makefile and the
+# matching CHANGELOG.md section, and the source is the GitHub tag archive.
+# After tagging vX.Y.Z, run `updpkgsums` in this directory to fill in the real
+# sha256 for that tag (the AUR does not accept 'SKIP' for tarball sources),
+# then bump pkgrel back to 1 if the version changed.
 #
 pkgname=mchose-adv
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Userspace bridge for MCHOSE hall-effect keyboard advanced keys (SOCD/RS/DKS) on Linux"
 arch=('x86_64' 'aarch64')
@@ -22,6 +25,11 @@ sha256sums=('SKIP')
 build() {
     cd "$pkgname-$pkgver"
     make
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    make test
 }
 
 package() {
