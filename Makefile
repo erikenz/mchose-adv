@@ -1,7 +1,12 @@
 # This is a GNU Makefile, not a shell script. Shellcheck misreads make's
 # $(VAR) as command substitution and flags the unquoted expansions below;
 # quoting them would break the build (flags must word-split).
-# shellcheck disable=SC1072,SC1073,SC2046,SC2068,SC2086,SC2035
+# shellcheck disable=SC1072,SC1073,SC2046,SC2068,SC2086,SC2035,SC2016
+
+# Single source of truth for the version. The binary reports it with
+# --version; the PKGBUILD pkgver and the matching CHANGELOG.md section must
+# be kept in step with this.
+VERSION     ?= 0.2.0
 
 PREFIX      ?= /usr/local
 BINDIR      ?= $(PREFIX)/bin
@@ -14,12 +19,15 @@ CC      ?= cc
 CFLAGS  ?= -O2 -Wall -Wextra
 DESTDIR ?=
 
-.PHONY: all clean install uninstall test
+.PHONY: all clean install uninstall test print-version
 
 all: mchose-adv
 
 mchose-adv: src/mchose-adv.c
-	$(CC) $(CFLAGS) -o $@ src/mchose-adv.c
+	$(CC) $(CFLAGS) '-DMCHOSE_VERSION="$(VERSION)"' -o $@ src/mchose-adv.c
+
+print-version:
+	@echo $(VERSION)
 
 test: tests/test_keymap
 	./tests/test_keymap

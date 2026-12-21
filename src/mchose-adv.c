@@ -83,6 +83,10 @@ static const struct { unsigned short vendor, product; } known[] = {
 #define MAX_USAGE   (BITMAP_LEN * 8)
 #define DEFAULT_RETRY_SEC 2
 
+#ifndef MCHOSE_VERSION
+#define MCHOSE_VERSION "unknown"   /* set by the Makefile: -DMCHOSE_VERSION */
+#endif
+
 /* Standard HID keyboard usage -> evdev key code (same mapping as Linux's
  * drivers/hid/hid-input.c for usages 0x00-0x77). Named constants so the
  * kernel headers guarantee the values. */
@@ -318,6 +322,7 @@ static void usage(const char *argv0)
         "\n"
         "  -v, --verbose     log each key change\n"
         "      --retry SEC   seconds to wait before reconnecting (default %d)\n"
+        "      --version     print the version and exit\n"
         "  -h, --help        this text\n"
         "\n"
         "With no device argument, the correct hidraw node is discovered\n"
@@ -332,6 +337,9 @@ int main(int argc, char **argv)
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "-v") || !strcmp(argv[i], "--verbose")) {
             verbose = 1;
+        } else if (!strcmp(argv[i], "--version")) {
+            printf("mchose-adv %s\n", MCHOSE_VERSION);
+            return 0;
         } else if (!strcmp(argv[i], "-h") || !strcmp(argv[i], "--help")) {
             usage(argv[0]);
             return 0;
