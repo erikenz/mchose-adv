@@ -4,7 +4,7 @@
 # shellcheck disable=SC1072,SC1073,SC2046,SC2068,SC2086,SC2035,SC2016
 
 # Single source of truth for the version. The binary reports it with
-# --version; the PKGBUILD pkgver and the matching CHANGELOG.md section must
+# --version; the PKGBUILD pkgver and each release's notes must
 # be kept in step with this.
 VERSION     ?= 0.2.0
 

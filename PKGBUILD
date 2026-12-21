@@ -1,7 +1,7 @@
 # Maintainer: erikenz <erikenz@users.noreply.github.com>
 #
 # Release-driven packaging: pkgver tracks the VERSION in the Makefile and the
-# matching CHANGELOG.md section, and the source is the GitHub tag archive.
+# release notes of the matching version, and the source is the GitHub tag archive.
 # After tagging vX.Y.Z, run `updpkgsums` in this directory to fill in the real
 # sha256 for that tag (the AUR does not accept 'SKIP' for tarball sources),
 # then bump pkgrel back to 1 if the version changed.

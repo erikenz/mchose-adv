@@ -152,7 +152,7 @@ a stale binary or unit behind (files owned by pacman are left to pacman).
 
 The version is defined once in the `Makefile` (`VERSION ?=`); the binary
 reports it with `mchose-adv --version`. Releases are tagged `vX.Y.Z` on
-GitHub, and each release has a section in [`CHANGELOG.md`](CHANGELOG.md).
+GitHub, and each release's notes carry that version's changelog.
 
 ## Usage
 
