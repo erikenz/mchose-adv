@@ -144,6 +144,16 @@ sudo make install                          # /usr/local, systemd user unit, udev
 sudo make uninstall
 ```
 
+`./install.sh --uninstall` also removes system-wide files left behind by
+`sudo make install`, so switching between the two install methods cannot leave
+a stale binary or unit behind (files owned by pacman are left to pacman).
+
+## Releases and versioning
+
+The version is defined once in the `Makefile` (`VERSION ?=`); the binary
+reports it with `mchose-adv --version`. Releases are tagged `vX.Y.Z` on
+GitHub, and each release's notes carry that version's changelog.
+
 ## Usage
 
 ```text
@@ -151,6 +161,7 @@ mchose-adv [-v] [--retry SECONDS] [hidraw-device]
 
   -v, --verbose     log every key change
       --retry SEC   seconds to wait before reconnecting (default 2)
+      --version     print the version and exit
   -h, --help
 ```
 
